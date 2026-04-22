@@ -1,0 +1,311 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+
+using namespace std;
+
+// ثابت لتحديد أقصى عدد للمرضى في المصفوفة
+const int MAX_PATIENTS = 50;
+
+class Person {
+private:
+    int id;
+    string name;
+    int age;
+    string phone;
+    string address;
+    string bloodType;
+    string caregiverName;
+    string caregiverPhone;
+
+public:
+    // دوال الجلب والتعيين (Getters and Setters)
+    void setId(int i) { id = i; }
+    int getId() { return id; }
+    
+    void setName(string n) { name = n; }
+    string getName() { return name; }
+
+    // دالة لإدخال البيانات الأساسية
+    void inputInformation() {
+        cout << "\n--- إدخال بيانات المريض ---" << endl;
+        cout << "أدخل الرقم التعريفي (ID): ";
+        cin >> id;
+        cin.ignore(); // لتنظيف الذاكرة المؤقتة بعد cin
+
+        cout << "أدخل الاسم الكامل: ";
+        getline(cin, name);
+
+        do {
+            cout << "أدخل العمر (من 40 إلى 130): ";
+            cin >> age;
+            if (age < 40 || age > 130) cout << "خطأ! العمر يجب أن يكون بين 40 و130." << endl;
+        } while (age < 40 || age > 130);
+
+        cin.ignore();
+        cout << "أدخل العنوان: ";
+        getline(cin, address);
+
+        cout << "أدخل رقم الهاتف: ";
+        getline(cin, phone);
+
+        bool validType = false;
+        do {
+            cout << "أدخل فصيلة الدم (A+, A-, B+, B-, AB+, AB-, O+, O-): ";
+            cin >> bloodType;
+            if (bloodType == "A+" || bloodType == "A-" || bloodType == "B+" || bloodType == "B-" ||
+                bloodType == "AB+" || bloodType == "AB-" || bloodType == "O+" || bloodType == "O-") {
+                validType = true;
+            } else {
+                cout << "خطأ! فصيلة دم غير صحيحة." << endl;
+            }
+        } while (!validType);
+
+        cin.ignore();
+        cout << "اسم الشخص المسؤول عن المريض: ";
+        getline(cin, caregiverName);
+
+        cout << "رقم هاتف الشخص المسؤول: ";
+        getline(cin, caregiverPhone);
+    }
+
+    // دالة لعرض البيانات
+    void displayData() {
+        cout << "\n---------------------------------------------------" << endl;
+        cout << "بيانات المريض رقم: " << id << endl;
+        cout << "الاسم: " << name << " | العمر: " << age << " | الفصيلة: " << bloodType << endl;
+        cout << "العنوان: " << address << " | الهاتف: " << phone << endl;
+        cout << "المسؤول: " << caregiverName << " | هاتف المسؤول: " << caregiverPhone << endl;
+        cout << "---------------------------------------------------" << endl;
+    }
+};
+
+class Health {
+private:
+    int patientId;
+    float pressure;
+    float sugar;
+    float weight;
+    float temperature;
+    float heartRate;
+
+public:
+    void setPatientId(int id) { patientId = id; }
+    int getPatientId() { return patientId; }
+
+    void inputHealthData() {
+        cout << "\n--- إدخال القياسات الصحية ---" << endl;
+        cout << "ضغط الدم: "; cin >> pressure;
+        cout << "مستوى السكر: "; cin >> sugar;
+        cout << "الوزن (كجم): "; cin >> weight;
+        cout << "درجة الحرارة: "; cin >> temperature;
+        cout << "نبضات القلب: "; cin >> heartRate;
+    }
+
+    void displayHealth() {
+        cout << "\n--- الحالة الصحية للمريض (ID: " << patientId << ") ---" << endl;
+        cout << "الضغط: " << pressure << (pressure > 140 ? " (مرتفع!)" : " (طبيعي)") << endl;
+        cout << "السكر: " << sugar << (sugar > 140 ? " (مرتفع!)" : " (طبيعي)") << endl;
+        cout << "الوزن: " << weight << " كجم" << endl;
+        cout << "الحرارة: " << temperature << " م°" << endl;
+        cout << "النبض: " << heartRate << " نبضة/د" << endl;
+    }
+};
+
+class Medicine {
+private:
+    int patientId;
+    string medName;
+    string dosage;
+    string timing;
+
+public:
+    void setPatientId(int id) { patientId = id; }
+    int getPatientId() { return patientId; }
+
+    void inputMed() {
+        cin.ignore();
+        cout << "اسم الدواء: "; getline(cin, medName);
+        cout << "الجرعة: "; getline(cin, dosage);
+        cout << "وقت التناول: "; getline(cin, timing);
+    }
+
+    void displayMed() {
+        cout << "دواء: " << medName << " | جرعة: " << dosage << " | الموعد: " << timing << endl;
+    }
+};
+
+class Visit {
+private:
+    int patientId;
+    string date;
+    string doctor;
+    string hospital;
+    string reason;
+
+public:
+    void setPatientId(int id) { patientId = id; }
+    int getPatientId() { return patientId; }
+
+    void inputVisit() {
+        cin.ignore();
+        cout << "تاريخ الزيارة: "; getline(cin, date);
+        cout << "اسم الدكتور: "; getline(cin, doctor);
+        cout << "المستشفى: "; getline(cin, hospital);
+        cout << "سبب الزيارة: "; getline(cin, reason);
+    }
+
+    void displayVisit() {
+        cout << "التاريخ: " << date << " | الطبيب: " << doctor << " | المستشفى: " << hospital << endl;
+        cout << "السبب: " << reason << endl;
+    }
+};
+
+// واجهات القوائم
+void showMainMenu() {
+    cout << "\n==============================================" << endl;
+    cout << "           نظام إدارة المركز الصحي            " << endl;
+    cout << "==============================================" << endl;
+    cout << " 1 - قسم شؤون المرضى" << endl;
+    cout << " 2 - قسم الحالة الصحية" << endl;
+    cout << " 3 - قسم المتابعة والأدوية" << endl;
+    cout << " 4 - قسم المواعيد والزيارات" << endl;
+    cout << " 5 - خروج من النظام" << endl;
+    cout << "----------------------------------------------" << endl;
+    cout << "اختر القسم المطلوب: ";
+}
+
+void showSubMenu(string sectionName) {
+    cout << "\n--- إدارة " << sectionName << " ---" << endl;
+    cout << " 1 - إضافة جديد" << endl;
+    cout << " 2 - عرض الكل" << endl;
+    cout << " 3 - بحث برقم المريض" << endl;
+    cout << " 4 - تعديل البيانات" << endl;
+    cout << " 5 - حذف مريض" << endl;
+    cout << " 6 - العودة للقائمة الرئيسية" << endl;
+    cout << "اختيارك: ";
+}
+
+int main() {
+    // المصفوفات لتخزين البيانات
+    Person patients[MAX_PATIENTS];
+    Health healthRecords[MAX_PATIENTS];
+    Medicine meds[MAX_PATIENTS];
+    Visit visits[MAX_PATIENTS];
+    
+    int patientCount = 0; // تتبع عدد المرضى الحالي
+    int mainChoice, subChoice;
+
+    do {
+        showMainMenu();
+        if (!(cin >> mainChoice)) break;
+
+        if (mainChoice >= 1 && mainChoice <= 4) {
+            string sections[] = {"المرضى", "الصحة", "الأدوية", "الزيارات"};
+            do {
+                showSubMenu(sections[mainChoice - 1]);
+                cin >> subChoice;
+
+                switch (subChoice) {
+                    case 1: // إضافة
+                        if (patientCount < MAX_PATIENTS) {
+                            if (mainChoice == 1) {
+                                patients[patientCount].inputInformation();
+                                // ربط السجلات الأخرى بنفس الـ ID
+                                healthRecords[patientCount].setPatientId(patients[patientCount].getId());
+                                meds[patientCount].setPatientId(patients[patientCount].getId());
+                                visits[patientCount].setPatientId(patients[patientCount].getId());
+                                patientCount++;
+                            } else {
+                                cout << "تنبيه: الرجاء إضافة بيانات المريض الأساسية أولاً في قسم (1)." << endl;
+                            }
+                        } else {
+                            cout << "خطأ: المصفوفة ممتلئة!" << endl;
+                        }
+                        break;
+
+                    case 2: // عرض الكل
+                        if (patientCount == 0) cout << "لا توجد بيانات مسجلة." << endl;
+                        for (int i = 0; i < patientCount; i++) {
+                            if (mainChoice == 1) patients[i].displayData();
+                            else if (mainChoice == 2) healthRecords[i].displayHealth();
+                            else if (mainChoice == 3) meds[i].displayMed();
+                            else if (mainChoice == 4) visits[i].displayVisit();
+                        }
+                        break;
+
+                    case 3: // بحث
+                    {
+                        int id;
+                        cout << "أدخل رقم المريض للبحث عنه: ";
+                        cin >> id;
+                        bool found = false;
+                        for (int i = 0; i < patientCount; i++) {
+                            if (patients[i].getId() == id) {
+                                found = true;
+                                if (mainChoice == 1) patients[i].displayData();
+                                else if (mainChoice == 2) healthRecords[i].displayHealth();
+                                else if (mainChoice == 3) meds[i].displayMed();
+                                else if (mainChoice == 4) visits[i].displayVisit();
+                                break;
+                            }
+                        }
+                        if (!found) cout << "عذراً، لم يتم العثور على مريض بهذا الرقم." << endl;
+                        break;
+                    }
+
+                    case 4: // تعديل
+                    {
+                        int id;
+                        cout << "أدخل رقم المريض لتعديل بياناته: ";
+                        cin >> id;
+                        bool found = false;
+                        for (int i = 0; i < patientCount; i++) {
+                            if (patients[i].getId() == id) {
+                                found = true;
+                                if (mainChoice == 1) patients[i].inputInformation();
+                                else if (mainChoice == 2) healthRecords[i].inputHealthData();
+                                else if (mainChoice == 3) meds[i].inputMed();
+                                else if (mainChoice == 4) visits[i].inputVisit();
+                                break;
+                            }
+                        }
+                        if (!found) cout << "عذراً، المريض غير موجود." << endl;
+                        break;
+                    }
+
+                    case 5: // حذف
+                    {
+                        int id;
+                        cout << "أدخل رقم المريض للحذف النهائي: ";
+                        cin >> id;
+                        int index = -1;
+                        for (int i = 0; i < patientCount; i++) {
+                            if (patients[i].getId() == id) {
+                                index = i;
+                                break;
+                            }
+                        }
+                        if (index != -1) {
+                            // إزاحة العناصر لسد الفراغ
+                            for (int i = index; i < patientCount - 1; i++) {
+                                patients[i] = patients[i + 1];
+                                healthRecords[i] = healthRecords[i + 1];
+                                meds[i] = meds[i + 1];
+                                visits[i] = visits[i + 1];
+                            }
+                            patientCount--;
+                            cout << "تم حذف بيانات المريض بنجاح." << endl;
+                        } else {
+                            cout << "عذراً، المريض غير موجود." << endl;
+                        }
+                        break;
+                    }
+                }
+            } while (subChoice != 6);
+        }
+    } while (mainChoice != 5);
+
+    cout << "شكراً لاستخدامكم نظام إدارة المركز الصحي. مع السلامة!" << endl;
+    return 0;
+}
